@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediAI – AI Healthcare Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="nav-logo">🏥 Medi<span>AI</span></div>
+  <div class="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="active">Home</a>
+    <a href="chatbot.html">AI Chatbot</a>
+    <a href="symptom.html">Symptom Checker</a>
+    <a href="emergency.html">Emergency</a>
+    <a href="about.html">About</a>
+    <a href="chatbot.html" class="nav-cta">Chat Now →</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🤖 Powered by AI</div>
+    <h1>Your Personal <em>AI Health</em> Assistant, Available 24/7</h1>
+    <p>Ask health questions, check symptoms, and get instant guidance — all in one secure, easy-to-use platform. Not a replacement for a doctor, but your first step toward better health.</p>
+    <div class="hero-buttons">
+      <a href="chatbot.html" class="btn btn-primary">💬 Start Chatting</a>
+      <a href="symptom.html" class="btn btn-secondary">🔍 Check Symptoms</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-strip">
+  <div class="stat-item"><span class="number">50K+</span><span class="label">Queries Answered</span></div>
+  <div class="stat-item"><span class="number">24/7</span><span class="label">AI Availability</span></div>
+  <div class="stat-item"><span class="number">100+</span><span class="label">Health Topics</span></div>
+  <div class="stat-item"><span class="number">Free</span><span class="label">Always Free to Use</span></div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section class="section section-alt">
+  <div class="section-header">
+    <span class="section-tag">Features</span>
+    <h2>Everything You Need for Health Guidance</h2>
+    <p>MediAI combines AI intelligence with medical knowledge to help you navigate health concerns.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>AI-Powered Chat</h3>
+      <p>Ask any health question in plain English and receive thoughtful, informative responses instantly.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🩺</div>
+      <h3>Symptom Checker</h3>
+      <p>Input your symptoms and get an assessment of possible conditions with recommended next steps.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🚨</div>
+      <h3>Emergency Guide</h3>
+      <p>First-aid steps and emergency hotlines for critical situations, available when you need them most.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📋</div>
+      <h3>Query History</h3>
+      <p>Review your past health questions and AI responses anytime for reference and continuity.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Private & Secure</h3>
+      <p>Your health conversations stay private. No personal data is stored without your consent.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <h3>Fully Responsive</h3>
+      <p>Works beautifully on phones, tablets, and desktops — health guidance anywhere, anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-tag">How It Works</span>
+    <h2>Three Simple Steps to Better Health Insights</h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-number">1</div>
+      <h3>Describe Your Concern</h3>
+      <p>Type your health question or describe your symptoms in the chat or symptom form.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">2</div>
+      <h3>AI Analyzes & Responds</h3>
+      <p>Our AI processes your input and generates a medically-informed, easy-to-understand response.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">3</div>
+      <h3>Take Informed Action</h3>
+      <p>Use the guidance to decide whether to rest at home, seek a doctor, or call emergency services.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section section-alt" style="text-align:center; padding: 60px 5%;">
+  <span class="section-tag">Get Started</span>
+  <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--teal-dark);margin:12px 0;">Ready to Chat with MediAI?</h2>
+  <p style="color:var(--gray-600);margin-bottom:28px;">It's free, instant, and available right now.</p>
+  <a href="chatbot.html" class="btn btn-teal" style="margin:0 auto;display:inline-flex;">💬 Open AI Chatbot</a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">🏥 MediAI</div>
+      <p>An AI-powered healthcare assistant platform designed to help patients get quick, reliable health information anytime, anywhere.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="chatbot.html">AI Chatbot</a></li>
+        <li><a href="symptom.html">Symptom Checker</a></li>
+        <li><a href="emergency.html">Emergency Info</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Disclaimer</h4>
+      <ul>
+        <li><a href="#">Not Medical Advice</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 MediAI Healthcare Platform · Built for Educational Purposes · Always consult a qualified doctor</div>
+</footer>
+
+<script>
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+</script>
+</body>
+</html>

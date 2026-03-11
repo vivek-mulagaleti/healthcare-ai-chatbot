@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chatbot – MediAI</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🏥 Medi<span>AI</span></div>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="chatbot.html" class="active">AI Chatbot</a>
+    <a href="symptom.html">Symptom Checker</a>
+    <a href="emergency.html">Emergency</a>
+    <a href="about.html">About</a>
+    <a href="chatbot.html" class="nav-cta">Chat Now →</a>
+  </div>
+</nav>
+
+<div class="chatbot-wrapper">
+  <div class="chatbot-header">
+    <h1>🤖 AI Health Chatbot</h1>
+    <p>Ask any health question — our AI responds with helpful information. Not a substitute for medical advice.</p>
+  </div>
+
+  <div class="disclaimer-banner">
+    ⚠️ <strong>Disclaimer:</strong> This AI provides general health information only. Always consult a licensed doctor for medical diagnosis or treatment.
+  </div>
+
+  <div class="chat-container">
+    <!-- Top Bar -->
+    <div class="chat-topbar">
+      <div class="bot-avatar">🩺</div>
+      <div class="bot-info">
+        <h3>MediAI Assistant</h3>
+        <span><span class="online-dot"></span>Online · Powered by AI</span>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">
+        <div class="message-avatar">🩺</div>
+        <div>
+          <div class="message-bubble">
+            Hello! I'm MediAI, your AI health assistant. 👋<br><br>
+            I can help you with:<br>
+            • General health questions<br>
+            • Medication information<br>
+            • Lifestyle & wellness tips<br>
+            • Understanding symptoms<br><br>
+            What health topic can I help you with today?
+          </div>
+          <div class="message-time">Just now</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Questions -->
+    <div class="quick-questions">
+      <button class="quick-btn" onclick="askQuick('What are common cold symptoms?')">🤧 Cold symptoms</button>
+      <button class="quick-btn" onclick="askQuick('How to lower blood pressure naturally?')">❤️ Blood pressure</button>
+      <button class="quick-btn" onclick="askQuick('What foods help boost immunity?')">🥗 Immunity foods</button>
+      <button class="quick-btn" onclick="askQuick('How much water should I drink daily?')">💧 Daily water intake</button>
+      <button class="quick-btn" onclick="askQuick('What are signs of diabetes?')">🩸 Diabetes signs</button>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-area">
+      <textarea id="userInput" placeholder="Type your health question here..." rows="1"
+        onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">➤</button>
+    </div>
+  </div>
+
+  <!-- History Panel -->
+  <div class="history-panel">
+    <h3>📋 Query History</h3>
+    <div class="history-list" id="historyList">
+      <p style="color:var(--gray-400);font-size:.88rem;">Your conversation history will appear here.</p>
+    </div>
+    <button class="btn btn-teal" style="margin-top:16px;padding:10px 20px;font-size:.85rem;" onclick="clearHistory()">🗑 Clear History</button>
+  </div>
+</div>
+
+<footer>
+  <div style="text-align:center;padding:20px;color:rgba(255,255,255,.5);font-size:.82rem;">
+    © 2024 MediAI · For educational purposes only · Always consult a licensed healthcare professional
+  </div>
+</footer>
+
+<script src="js/chatbot.js"></script>
+<script>function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}</script>
+</body>
+</html>

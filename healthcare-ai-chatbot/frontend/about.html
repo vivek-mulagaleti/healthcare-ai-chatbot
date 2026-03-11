@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – MediAI</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🏥 Medi<span>AI</span></div>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="chatbot.html">AI Chatbot</a>
+    <a href="symptom.html">Symptom Checker</a>
+    <a href="emergency.html">Emergency</a>
+    <a href="about.html" class="active">About</a>
+    <a href="chatbot.html" class="nav-cta">Chat Now →</a>
+  </div>
+</nav>
+
+<div class="about-hero">
+  <h1>About MediAI</h1>
+  <p>A student-built AI healthcare platform designed to make health information more accessible, understandable, and actionable for everyone.</p>
+</div>
+
+<!-- Mission -->
+<section class="section section-alt">
+  <div class="section-header">
+    <span class="section-tag">Our Mission</span>
+    <h2>Making Health Info Accessible to All</h2>
+    <p>Millions of people lack immediate access to healthcare professionals. MediAI bridges that gap with AI-powered health guidance available 24/7, completely free.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Accessibility First</h3>
+      <p>Health information should be available to everyone regardless of location, time, or financial situation.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔬</div>
+      <h3>Informed Guidance</h3>
+      <p>Our AI is trained to provide medically grounded information while clearly recommending professional consultation.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <h3>Global Reach</h3>
+      <p>Built to serve users globally with relevant emergency contacts and health resources for different regions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Tech Stack -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-tag">Tech Stack</span>
+    <h2>Built With Modern Technologies</h2>
+  </div>
+  <div style="max-width:700px;margin:0 auto;background:var(--white);border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-md);border:1px solid var(--gray-200);">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+      <div>
+        <h4 style="color:var(--teal-dark);margin-bottom:12px;font-family:var(--font-display);">Frontend</h4>
+        <div class="tech-pills" style="justify-content:flex-start;">
+          <span class="tech-pill">HTML5</span>
+          <span class="tech-pill">CSS3</span>
+          <span class="tech-pill">Vanilla JS</span>
+          <span class="tech-pill">Fetch API</span>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:var(--teal-dark);margin-bottom:12px;font-family:var(--font-display);">Backend</h4>
+        <div class="tech-pills" style="justify-content:flex-start;">
+          <span class="tech-pill">Node.js</span>
+          <span class="tech-pill">Express.js</span>
+          <span class="tech-pill">REST API</span>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:var(--teal-dark);margin-bottom:12px;font-family:var(--font-display);">AI & Data</h4>
+        <div class="tech-pills" style="justify-content:flex-start;">
+          <span class="tech-pill">OpenAI API</span>
+          <span class="tech-pill">MongoDB</span>
+          <span class="tech-pill">Mongoose</span>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:var(--teal-dark);margin-bottom:12px;font-family:var(--font-display);">Tools</h4>
+        <div class="tech-pills" style="justify-content:flex-start;">
+          <span class="tech-pill">dotenv</span>
+          <span class="tech-pill">CORS</span>
+          <span class="tech-pill">nodemon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Disclaimer -->
+<section class="section section-alt">
+  <div class="section-header">
+    <span class="section-tag">Important Notice</span>
+    <h2>Medical Disclaimer</h2>
+  </div>
+  <div style="max-width:700px;margin:0 auto;">
+    <div class="disclaimer-banner" style="font-size:.95rem;line-height:1.7;">
+      <strong>⚠️ MediAI is NOT a medical device and does NOT provide medical diagnosis or treatment.</strong><br><br>
+      The information provided by MediAI is for general educational and informational purposes only. It should not be used as a substitute for professional medical advice, diagnosis, or treatment from a licensed healthcare provider.<br><br>
+      Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. If you think you may have a medical emergency, call your doctor or emergency services immediately.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="text-align:center;padding:20px;color:rgba(255,255,255,.5);font-size:.82rem;background:var(--gray-800);">
+    © 2024 MediAI · A Student Project · Always consult a licensed healthcare professional
+  </div>
+</footer>
+<script>function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}</script>
+</body>
+</html>

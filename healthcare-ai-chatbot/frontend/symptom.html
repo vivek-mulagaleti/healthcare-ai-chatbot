@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Symptom Checker – MediAI</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🏥 Medi<span>AI</span></div>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="chatbot.html">AI Chatbot</a>
+    <a href="symptom.html" class="active">Symptom Checker</a>
+    <a href="emergency.html">Emergency</a>
+    <a href="about.html">About</a>
+    <a href="chatbot.html" class="nav-cta">Chat Now →</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>🩺 Symptom Checker</h1>
+  <p>Select your symptoms to receive a general health assessment and suggested next steps.</p>
+</div>
+
+<div class="symptom-wrapper">
+  <div class="disclaimer-banner">
+    ⚠️ <strong>Important:</strong> This tool is for informational purposes only. It does not diagnose medical conditions. Please consult a doctor for accurate diagnosis and treatment.
+  </div>
+
+  <div class="symptom-card">
+    <h2>How Are You Feeling?</h2>
+    <p>Select all symptoms you are currently experiencing, then fill in the details below.</p>
+
+    <!-- Symptoms -->
+    <div class="form-group">
+      <label>Select Your Symptoms</label>
+      <div class="checkbox-grid" id="symptomGrid">
+        <!-- Symptoms inserted by JS -->
+      </div>
+    </div>
+
+    <!-- Age -->
+    <div class="form-group">
+      <label for="ageInput">Your Age</label>
+      <input type="number" class="age-input" id="ageInput" placeholder="e.g. 28" min="1" max="120" />
+    </div>
+
+    <!-- Duration -->
+    <div class="form-group">
+      <label for="durationInput">Duration of Symptoms</label>
+      <input type="text" class="duration-input" id="durationInput" placeholder="e.g. 2 days, 1 week" />
+    </div>
+
+    <!-- Severity -->
+    <div class="form-group">
+      <label for="severitySelect">How severe are the symptoms?</label>
+      <select class="severity-select" id="severitySelect">
+        <option value="">-- Select severity --</option>
+        <option value="mild">Mild – manageable, not interfering with daily life</option>
+        <option value="moderate">Moderate – uncomfortable, affecting daily activities</option>
+        <option value="severe">Severe – very uncomfortable or debilitating</option>
+      </select>
+    </div>
+
+    <button class="btn btn-teal" style="width:100%;justify-content:center;" onclick="checkSymptoms()">
+      🔍 Check Symptoms
+    </button>
+
+    <!-- Result Box -->
+    <div class="result-box" id="resultBox">
+      <div class="result-header" id="resultHeader">
+        <div class="result-icon" id="resultIcon"></div>
+        <div>
+          <h3 id="resultTitle"></h3>
+          <p id="resultSubtitle" style="font-size:.85rem;margin-top:4px;"></p>
+        </div>
+      </div>
+      <div class="result-body">
+        <ul id="resultList"></ul>
+        <p class="disclaimer">⚕️ This assessment is not a medical diagnosis. Please see a qualified healthcare professional for proper evaluation and treatment.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="text-align:center;padding:20px;color:rgba(255,255,255,.5);font-size:.82rem;background:var(--gray-800);">
+    © 2024 MediAI · For educational purposes only · Always consult a licensed healthcare professional
+  </div>
+</footer>
+
+<script>
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}
+
+// ── SYMPTOM DEFINITIONS ──
+const SYMPTOMS = [
+  { id: 'fever',       label: '🌡️ Fever',          weight: 2 },
+  { id: 'cough',       label: '🤧 Cough',           weight: 1 },
+  { id: 'headache',    label: '🤕 Headache',        weight: 1 },
+  { id: 'stomach',     label: '🤢 Stomach Pain',    weight: 2 },
+  { id: 'fatigue',     label: '😴 Fatigue',         weight: 1 },
+  { id: 'sore_throat', label: '🗣️ Sore Throat',     weight: 1 },
+  { id: 'chest_pain',  label: '💔 Chest Pain',      weight: 4 },
+  { id: 'breathless',  label: '😮‍💨 Breathlessness',  weight: 4 },
+  { id: 'nausea',      label: '🤮 Nausea/Vomiting', weight: 2 },
+  { id: 'dizziness',   label: '💫 Dizziness',       weight: 2 },
+  { id: 'rash',        label: '🔴 Skin Rash',       weight: 1 },
+  { id: 'joint_pain',  label: '🦴 Joint Pain',      weight: 1 },
+];
+
+// Build the symptom checkboxes
+const grid = document.getElementById('symptomGrid');
+SYMPTOMS.forEach(s => {
+  const label = document.createElement('label');
+  label.className = 'symptom-check';
+  label.innerHTML = `<input type="checkbox" id="${s.id}" /><div class="check-box">✓</div>${s.label}`;
+  label.addEventListener('click', () => {
+    label.classList.toggle('checked');
+  });
+  grid.appendChild(label);
+});
+
+// ── SUGGESTION ENGINE ──
+function checkSymptoms() {
+  const selected = SYMPTOMS.filter(s => document.getElementById(s.id).parentElement.classList.contains('checked'));
+  const severity = document.getElementById('severitySelect').value;
+  const age      = parseInt(document.getElementById('ageInput').value) || 30;
+  const duration = document.getElementById('durationInput').value || 'unknown';
+
+  if (selected.length === 0) {
+    alert('Please select at least one symptom.');
+    return;
+  }
+
+  // Calculate risk score
+  let score = selected.reduce((acc, s) => acc + s.weight, 0);
+  if (severity === 'severe')   score += 4;
+  if (severity === 'moderate') score += 2;
+  if (age > 65 || age < 5)    score += 2;
+
+  const ids = selected.map(s => s.id);
+
+  // Emergency override
+  const emergency = ids.includes('chest_pain') || ids.includes('breathless');
+  if (emergency) score = 99;
+
+  const resultBox    = document.getElementById('resultBox');
+  const header       = document.getElementById('resultHeader');
+  const icon         = document.getElementById('resultIcon');
+  const title        = document.getElementById('resultTitle');
+  const subtitle     = document.getElementById('resultSubtitle');
+  const list         = document.getElementById('resultList');
+
+  resultBox.style.display = 'block';
+  list.innerHTML = '';
+
+  if (score >= 8) {
+    // HIGH / EMERGENCY
+    header.className = 'result-header high';
+    icon.textContent = '🚨';
+    title.textContent = emergency ? 'Seek Emergency Care Immediately' : 'High Risk – See a Doctor Today';
+    subtitle.textContent = `Symptoms: ${selected.map(s=>s.label).join(', ')} · Duration: ${duration}`;
+    const tips = emergency
+      ? ['Call emergency services (112/911) immediately', 'Do not drive yourself', 'Unlock your front door if waiting alone', 'Chew aspirin if chest pain and not allergic']
+      : ['Visit an emergency room or urgent care today', 'Do not delay seeking professional help', 'Bring a list of your current medications', 'Have someone accompany you if possible'];
+    tips.forEach(t => { const li = document.createElement('li'); li.textContent = t; list.appendChild(li); });
+  } else if (score >= 4) {
+    // MEDIUM
+    header.className = 'result-header medium';
+    icon.textContent = '⚠️';
+    title.textContent = 'Moderate Concern – Consult a Doctor Soon';
+    subtitle.textContent = `Symptoms: ${selected.map(s=>s.label).join(', ')} · Duration: ${duration}`;
+    const tips = ['Schedule a doctor appointment within 24–48 hours', 'Rest and stay hydrated', 'Monitor symptoms – seek emergency care if they worsen quickly', 'Over-the-counter medication may help mild symptoms temporarily', 'Keep track of symptom changes to report to your doctor'];
+    tips.forEach(t => { const li = document.createElement('li'); li.textContent = t; list.appendChild(li); });
+  } else {
+    // LOW
+    header.className = 'result-header low';
+    icon.textContent = '✅';
+    title.textContent = 'Low Concern – Home Care May Be Sufficient';
+    subtitle.textContent = `Symptoms: ${selected.map(s=>s.label).join(', ')} · Duration: ${duration}`;
+    const tips = getHomeTips(ids);
+    tips.forEach(t => { const li = document.createElement('li'); li.textContent = t; list.appendChild(li); });
+  }
+
+  resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function getHomeTips(ids) {
+  const tips = [];
+  if (ids.includes('fever'))    tips.push('Stay hydrated, rest, and take fever-reducing medication like paracetamol if needed');
+  if (ids.includes('cough'))    tips.push('Honey in warm water may soothe a cough; avoid cold drinks');
+  if (ids.includes('headache')) tips.push('Rest in a quiet, dark room; apply a cold or warm compress; stay hydrated');
+  if (ids.includes('stomach'))  tips.push('Eat bland foods (rice, toast, bananas); avoid spicy and fatty foods');
+  if (ids.includes('fatigue'))  tips.push('Ensure 7–9 hours of sleep; avoid strenuous activity; eat nutritious meals');
+  if (ids.includes('nausea'))   tips.push('Sip clear fluids slowly; ginger tea may help; avoid strong smells');
+  if (ids.includes('rash'))     tips.push('Avoid scratching; keep the area clean; apply a gentle, unscented lotion');
+  if (tips.length === 0) tips.push('Rest and monitor symptoms. Seek medical care if symptoms persist or worsen over 48 hours.');
+  tips.push('See a doctor if symptoms worsen or last more than 3–5 days.');
+  return tips;
+}
+</script>
+</body>
+</html>

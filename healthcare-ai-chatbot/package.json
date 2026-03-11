@@ -1,0 +1,24 @@
+{
+  "name": "healthcare-ai-chatbot",
+  "version": "1.0.0",
+  "description": "AI-powered healthcare chatbot platform for patient queries",
+  "main": "backend/server.js",
+  "scripts": {
+    "start":   "node backend/server.js",
+    "dev":     "nodemon backend/server.js",
+    "test":    "echo \"No tests configured yet\" && exit 0"
+  },
+  "keywords": ["healthcare", "ai", "chatbot", "nodejs", "openai", "mongodb"],
+  "author": "MediAI Team",
+  "license": "MIT",
+  "dependencies": {
+    "cors":     "^2.8.5",
+    "dotenv":   "^16.3.1",
+    "express":  "^4.18.2",
+    "mongoose": "^8.0.3",
+    "openai":   "^4.24.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

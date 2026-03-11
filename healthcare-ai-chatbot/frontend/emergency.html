@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Info – MediAI</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🏥 Medi<span>AI</span></div>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="chatbot.html">AI Chatbot</a>
+    <a href="symptom.html">Symptom Checker</a>
+    <a href="emergency.html" class="active">Emergency</a>
+    <a href="about.html">About</a>
+    <a href="chatbot.html" class="nav-cta">Chat Now →</a>
+  </div>
+</nav>
+
+<div class="emergency-hero">
+  <h1>🚨 Emergency Information</h1>
+  <p>Quick access to first-aid guides and emergency hotlines. In a life-threatening emergency, call your local emergency number immediately.</p>
+  <a href="tel:112" class="btn btn-danger">📞 Call Emergency: 112</a>
+</div>
+
+<!-- Hotlines -->
+<div class="hotline-strip">
+  <h2>📞 Emergency Hotlines</h2>
+  <div class="hotline-grid">
+    <div class="hotline-item"><span class="number">112</span><span class="label">International Emergency</span></div>
+    <div class="hotline-item"><span class="number">911</span><span class="label">USA Emergency</span></div>
+    <div class="hotline-item"><span class="number">102</span><span class="label">India Ambulance</span></div>
+    <div class="hotline-item"><span class="number">999</span><span class="label">UK Emergency</span></div>
+    <div class="hotline-item"><span class="number">000</span><span class="label">Australia Emergency</span></div>
+  </div>
+</div>
+
+<!-- Emergency Cards -->
+<div class="emergency-grid">
+
+  <div class="emergency-card">
+    <div class="emergency-card-header red">
+      <div class="icon">❤️</div>
+      <h3>Cardiac Arrest / Heart Attack</h3>
+    </div>
+    <div class="emergency-card-body">
+      <p><strong>Signs:</strong> Chest pain, left arm pain, breathlessness, cold sweats, nausea.</p>
+      <ol>
+        <li>Call emergency services immediately (112/911)</li>
+        <li>Have the person sit or lie down comfortably</li>
+        <li>Loosen tight clothing</li>
+        <li>Give aspirin (300mg) if conscious & not allergic</li>
+        <li>If unconscious & not breathing, start CPR (30 compressions, 2 breaths)</li>
+        <li>Use AED if available</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="emergency-card">
+    <div class="emergency-card-header blue">
+      <div class="icon">🧠</div>
+      <h3>Stroke – FAST Response</h3>
+    </div>
+    <div class="emergency-card-body">
+      <p><strong>Signs (FAST):</strong> Face drooping, Arm weakness, Speech difficulty, Time to call 911.</p>
+      <ol>
+        <li>Call emergency services immediately</li>
+        <li>Note the exact time symptoms started</li>
+        <li>Do NOT give food or water</li>
+        <li>Keep the person lying down, head slightly raised</li>
+        <li>Do NOT give aspirin for stroke</li>
+        <li>Stay calm and reassure the person</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="emergency-card">
+    <div class="emergency-card-header orange">
+      <div class="icon">🔥</div>
+      <h3>Severe Burns</h3>
+    </div>
+    <div class="emergency-card-body">
+      <p><strong>Signs:</strong> Large burn area, deep burns, burns on face/hands/genitals.</p>
+      <ol>
+        <li>Call emergency services for severe burns</li>
+        <li>Cool burn under cool (not cold) running water for 20 minutes</li>
+        <li>Do NOT apply butter, toothpaste, or ice</li>
+        <li>Remove jewellery near the burn</li>
+        <li>Cover loosely with clean, non-fluffy material</li>
+        <li>Do NOT pop blisters</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="emergency-card">
+    <div class="emergency-card-header green">
+      <div class="icon">😤</div>
+      <h3>Choking – Heimlich Maneuver</h3>
+    </div>
+    <div class="emergency-card-body">
+      <p><strong>Signs:</strong> Unable to speak/breathe, clutching throat, turning blue.</p>
+      <ol>
+        <li>Ask "Are you choking?" If they can cough, encourage coughing</li>
+        <li>Give 5 firm back blows between shoulder blades</li>
+        <li>Give 5 abdominal thrusts (Heimlich maneuver)</li>
+        <li>Alternate back blows and abdominal thrusts</li>
+        <li>If unconscious, call 911 and start CPR</li>
+        <li>For infants: face-down back blows only</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="emergency-card">
+    <div class="emergency-card-header purple">
+      <div class="icon">🤕</div>
+      <h3>Head Injury</h3>
+    </div>
+    <div class="emergency-card-body">
+      <p><strong>Warning signs:</strong> Loss of consciousness, confusion, seizures, unequal pupils.</p>
+      <ol>
+        <li>Call emergency services if person is unconscious</li>
+        <li>Keep person still – do not move if spinal injury suspected</li>
+        <li>Apply gentle pressure to stop bleeding (not on skull fracture)</li>
+        <li>Do NOT remove any object stuck in the head</li>
+        <li>Monitor breathing closely</li>
+        <li>Seek care even for mild head injuries</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="emergency-card">
+    <div class="emergency-card-header orange">
+      <div class="icon">💉</div>
+      <h3>Allergic Reaction (Anaphylaxis)</h3>
+    </div>
+    <div class="emergency-card-body">
+      <p><strong>Signs:</strong> Throat swelling, hives, wheezing, sudden drop in blood pressure.</p>
+      <ol>
+        <li>Call emergency services immediately</li>
+        <li>Use epinephrine auto-injector (EpiPen) if available</li>
+        <li>Have person lie down with legs elevated</li>
+        <li>If breathing stops, begin CPR</li>
+        <li>A second EpiPen dose can be given after 5–15 minutes</li>
+        <li>Stay with person until help arrives</li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<section class="section section-alt" style="text-align:center;">
+  <span class="section-tag">Stay Prepared</span>
+  <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--teal-dark);margin:12px 0 8px;">Learn CPR & First Aid</h2>
+  <p style="color:var(--gray-600);max-width:500px;margin:0 auto 28px;">Basic first-aid knowledge can save a life. Consider taking a certified course in your area.</p>
+  <a href="chatbot.html" class="btn btn-teal" style="display:inline-flex;">🤖 Ask AI for More Info</a>
+</section>
+
+<footer>
+  <div style="text-align:center;padding:20px;color:rgba(255,255,255,.5);font-size:.82rem;background:var(--gray-800);">
+    © 2024 MediAI · For educational purposes only · In emergencies, always call official emergency services
+  </div>
+</footer>
+<script>function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}</script>
+</body>
+</html>
